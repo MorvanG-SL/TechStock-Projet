@@ -3,11 +3,10 @@ session_start();
 
 require_once __DIR__ . '/../src/Controllers/HomeController.php';
 require_once __DIR__ . '/../src/Controllers/ComputerController.php';
-require_once __DIR__ . '/../src/Controllers/AuthController.php';
+require_once __DIR__ . '/../src/Controllers/LoginController.php';
 
 $action = $_GET['action'] ?? 'home';
 
-// Redirection obligatoire vers la page de connexion si non authentifié
 if (!isset($_SESSION['user']) && $action !== 'login') {
     header('Location: /html/Projet_TechStock/public/index.php?action=login');
     exit;
@@ -15,10 +14,10 @@ if (!isset($_SESSION['user']) && $action !== 'login') {
 
 switch ($action) {
     case 'login':
-        (new AuthController())->login();
+        (new LoginController())->login();
         break;
     case 'logout':
-        (new AuthController())->logout();
+        (new LoginController())->logout();
         break;
     case 'computers':
         (new ComputerController())->index();

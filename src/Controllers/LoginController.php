@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . '/../Models/User.php';
+require_once __DIR__ . '/../Models/Users.php';
 
-class loginController {
+class LoginController {
     public function login(): void {
         if (isset($_SESSION['user'])) {
             header('Location: /html/Projet_TechStock/public/index.php?action=home');
@@ -14,7 +14,7 @@ class loginController {
             $username = trim($_POST['username'] ?? '');
             $password = $_POST['password'] ?? '';
 
-            $userModel = new User();
+            $userModel = new Users();
             $user = $userModel->findByUsername($username);
 
             if ($user && password_verify($password, $user['password'])) {
@@ -31,7 +31,7 @@ class loginController {
             $error = 'Identifiant ou mot de passe incorrect.';
         }
 
-        require_once __DIR__ . '/../Views/auth/login.php';
+        require_once __DIR__ . '/../Views/login/login.php';
     }
 
     public function logout(): void {

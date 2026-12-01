@@ -22,6 +22,7 @@
 
             <div class="collapse navbar-collapse" id="mainNavbar">
                 <ul class="navbar-nav ms-auto gap-1">
+                    
                     <li class="nav-item">
                         <a class="nav-link rounded-3 px-3 <?= ($_GET['action'] ?? 'home') === 'home' ? 'active bg-primary fw-semibold' : '' ?>" 
                            href="/html/Projet_TechStock/public/index.php?action=home">Accueil</a>
@@ -33,6 +34,11 @@
                     <li class="nav-item">
                         <a class="nav-link rounded-3 px-3 <?= ($_GET['action'] ?? '') === 'inventory' ? 'active bg-primary fw-semibold' : '' ?>" 
                            href="/html/Projet_TechStock/public/index.php?action=inventory">Inventaire</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="nav-link text-danger fw-semibold" href="/html/Projet_TechStock/public/index.php?action=logout">
+                            Déconnexion (<?= htmlspecialchars($_SESSION['user']['username'] ?? ''); ?>)
+                        </a>
                     </li>
                 </ul>
             </div>
